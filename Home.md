@@ -5,3 +5,5 @@ Portmaster assist is a set of shell scripts which can make it easier to update y
 - [[update|Update-script]]: This script performs the actual update of the ports.
 
 Please note that the project is still work in progress!
+
+_Coming soon_: User manual which explains how to use the project.
