@@ -15,12 +15,12 @@ Please note that the script doesn't support the continue function within a jail 
 
 - _update.conf_: If the config file doesn't exist yet then it will be automatically generated with default (commented out) setting(s).
 - _update.log_: Contains the output of the upgrade process, this can be used to check the cause for a failed upgrade.
+- _update-failed.log_: Contains the output of the upgrade process which got started using /tmp/portmasterfail.txt.
 
 ### Parameters
 
 The following parameters can be used:
 
 - jail [name] : Tells _upgrade_ that the build process should be done within a jail. If no name is specified then the first jail within /etc/jail.conf will be used.
-- pf : Continue the upgrade based on the entries in /tmp/portmasterfail.txt. This option should only be used after a previous failed upgrade.
-- pkg : Upgrade the system using the package manager ('pkg upgrade'). This option is not officially supported as of yet.
+- pkg : Upgrade the system using the package manager ('pkg upgrade'). This option is not officially supported as of yet!
 
