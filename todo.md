@@ -14,9 +14,17 @@ _(better) Jail support_
 
 I build most of my ports on my main server itself, but also sporadically using a dedicated jail. This is something I still need to thoroughly test, the feature is beta at best.
 
+_Support for deleted ports_
+
+Sometimes a port gets deleted, which will be mentioned in portmaster.log, I think that this should also be handled by these scripts somehow.
+
 ### Planned feature(s)
 
 _Repository support_
 
 Many people turn to automated tools to build their own repository, but I actually prefer vanilla tools. As such I also want this project to eventually be able to maintain a full repository.
+
+_Merging of pmmove with update_
+
+Right now update will stop if it detects mention of moved ports in portmaster.log. It seems more obvious to me if the script itself would handle those.
 
