@@ -1,8 +1,6 @@
 ## Portmaster assist TODO list
 
-This project is still ongoing, there are several features which I'm
-working on and those which I still want to eventually add. Here's
-a rough overview...
+This project is still ongoing, there are several features which I'm working on and those which I still want to eventually add. Here's a rough overview...
 
 ### Work in progress
 
