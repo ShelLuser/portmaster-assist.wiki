@@ -4,23 +4,23 @@ This project is mostly finished but I still have some ideas for adding extra fun
 
 ### Work in progress
 
-_Documentation_
+#### Documentation
 
 Right now the documentation is a bit lacking, I'm hoping to fully sort this out within a few weeks after this update (dated: 11th May 2018).
 
-_Support for deleted ports_
+#### Support for deleted ports
 
 Sometimes a port gets deleted, which will be mentioned in portmaster.log, I think that this should also be handled by these scripts somehow.
 
 ### Planned feature(s)
 
-_Repository support_
+#### Repository support
 
 Many people turn to automated tools to build their own repository, but I actually prefer vanilla tools. As such I also want this project to eventually be able to maintain a full repository.
 
 ### Discontinued / rejected ideas
 
-_(better) Jail support_
+**(better) Jail support**
 
 ~~I build most of my ports on my main server itself, but also sporadically using a dedicated jail. This is something I still need to thoroughly test, the feature is beta at best.~~
 
@@ -28,7 +28,7 @@ _(better) Jail support_
 >
 > Example: _jexec name_of_jail ~/update/update_
 
-_Merging of pmmove with update_
+**Merging of pmmove with update**
 
 ~~Right now update will stop if it detects mention of moved ports in portmaster.log. It seems more obvious to me if the script itself would handle those.~~
 
