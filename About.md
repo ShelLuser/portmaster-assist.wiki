@@ -1,18 +1,18 @@
 ## About the project
 
-Shortly after I moved from Solaris 10/x86 to FreeBSD I've become quite a fan of the Portmaster project (ports-mgmt/portmaster). To me it's the ideal combination of a simple straight forward command which can really make port maintenance a whole lot easier.
+Shortly after I moved from Solaris 10/x86 to FreeBSD I've become quite a fan of the Portmaster project (ports-mgmt/portmaster). To me it's the ideal solution which can really make port maintenance a whole lot easier.
 
-However, there are always some other tasks that need to be completed. Things like running portsnap to keep your ports collection up to date, checking up with /usr/ports/UPDATING to verify that nothing drastic changed (or: if an upgrade requires a special procedure) and of course handling moved ports.
+However, there are always some other tasks that need to be completed. Things like running portsnap to keep your ports collection up to date, checking up with /usr/ports/UPDATING to verify that nothing drastic changed (or: if an upgrade requires a special procedure) and of course handling of moved ports.
 
 So following the true Unix philosophy that's when I decided to write a script to help me make things easier on myself. The very first script was basically:
 
-[code]
+```
 #!/bin/sh
 portmaster -a -x tmux\
 	| tee $0.log
-[/code]
+```
 
-... where I'd use vim to edit the script & the logfile (vim -o update update.log) in order to copy the mentioned portmaster command minus the port which I manually fixed.
+... where I'd use vim to edit the script & the logfile (vim -o update update.log) when an upgrade failed so that I could copy the mentioned portmaster command to continue, minus the port which I manually fixed.
 
 Then I added a script to help me sort out the port updates and check /usr/ports/UPDATING automatically (pkg updating for the win) after which I shared my setup with a friend who was quite excited about it, and he told me to consider sharing, which I eventually did.
 
@@ -20,11 +20,11 @@ _However..._
 
 ### From Subversion to Git
 
-There is a little more to this project than just wanting to share ;)  The main decision to share had little to do with my project but more so with Git. I'm not a die-hard developer but more of a sysadmin who also does a fair share of development; this usually boils down to shell scripting and Java coding. And I've been using Subversion more thoroughly ever since I started using FreeBSD.
+There is a little more to this project than just wanting to share ;)  The main decision to share had little to do with my project but more so with Git. I'm not a die-hard developer but more of a sysadmin who also does a fair share of development; this usually boils down to shell scripting and Java coding. And I've been using Subversion more thoroughly ever since I started using FreeBSD, for the simple reason that it's a standard for FreeBSD.
 
-So when I discovered Git I became quite excited because to me Git isn't only a great tool for developers, it can also _seriously_ enhance systems administration tasks as well, check [my blog post](https://shelluser.wordpress.com/2018/05/12/using-git-for-unix-systems-administration/) if you'd like to read more on that.
+But when I discovered Git I became quite excited because to me Git isn't only a great tool for developers, it can also _seriously_ enhance systems administration tasks as well, check [my blog post](https://shelluser.wordpress.com/2018/05/12/using-git-for-unix-systems-administration/) if you'd like to read more on that.
 
-In the mean time I removed my local Subversion repository and replaced that with a very specific collection of Git repositories, one of which is even used throughout my entire server farm.
+In the mean time I removed my local Subversion repository and replaced that with a very specific collection of Git repositories, one of which is even used throughout my entire server farm, including those which are work related.
 
 But I also wanted some more hands-on experience with Git, and what better way than trying to maintain a real project on Github? I made plenty of mistakes (the project history is definitely a bit messy) but also learned -a lot- of good stuff.
 
