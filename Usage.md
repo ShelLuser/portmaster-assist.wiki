@@ -43,9 +43,9 @@ After that you can start _update_ again and it'll ask you if you want to use _/t
 If there are update instructions for a new port then those will be stored in '_refresh-updating.log_' after which the scripts won't touch this file anymore. So once you performed the update you'll need to instruct Portmaster Assist to clear it. This can be done by using _refresh_ in two different ways:
 
 * ./refresh reset
-** This will reset the logfile and then continue with updating the ports collection.
+  * This will reset the logfile and then continue with updating the ports collection.
 * ./refresh clear
-** This will only reset the logfile and then exit.
+  * This will only reset the logfile and then exit.
 
 ### Refresh the list of updated ports
 
