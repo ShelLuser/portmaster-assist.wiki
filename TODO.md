@@ -1,18 +1,28 @@
 ## Portmaster assist TODO list
 
-This project is mostly finished but I still have some ideas for adding extra functionality. This page reflects on those.
+_last update_: 4th of December, 2018
+
+The project is mostly finished but I still have some ideas for extra functionality. This page reflects on those ideas in more detail.
 
 ### Work in progress
 
 #### Documentation
 
-Right now the documentation is a bit lacking, I'm hoping to fully sort this out within a few weeks after this update (dated: 11th May 2018).
+Right now the documentation is a bit lacking, I'm hoping to fully sort this out. Massive work has already been done on the wiki & the project has also been better tuned (to provide better access to the development history).
 
-#### Support for deleted ports
+#### Faster detection for moved ports
 
-Sometimes a port gets deleted, which will be mentioned in portmaster.log, I think that this should also be handled by these scripts somehow.
+Right now I'm using portmaster.log to detect moved ports, but these changes are also mentioned in /usr/ports/moved. So it might be faster to use this file to check. This also ties into the next issue:
+
+##### Support for deleted ports
+
+Sometimes a port gets deleted, which will be mentioned in portmaster.log, I think that this should also be handled by these scripts somehow. This feature would be related to detection of moved ports.
 
 ### Planned feature(s)
+
+#### Support for error handling (vulnerabilities)
+
+Sometimes a port gets marked 'vulnerable' which means that you'll get an error when you're trying to build it. It's possible to overrule this, but that make flag is obviously best used sparsely. The idea is to have P.A. analyze the error log for a possible cause and if it involves vulnerabilities then it should provide an option to (re)build that specific port.
 
 #### Repository support
 
