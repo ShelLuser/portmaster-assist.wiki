@@ -1,8 +1,8 @@
 ## How to use Portmaster Assist
 
-Portmaster Assist was developed with the idea to make it easier to perform common tasks such as updating the ports collection, checking for new versions of installed ports and of course updating those installed ports. Normally these tasks would involve portsnap, portmaster (or pkg) and finally portmaster again to perform the actual update(s). With P.A. most of these will only require 2 scripts: _refresh_ and _update_.
+Portmaster Assist was developed with the idea of making it easier to perform common tasks such as updating the ports collection, checking for new versions of installed ports ('packages') and of course updating those installed ports. Normally these tasks would involve portsnap, portmaster (or pkg) and finally portmaster again to perform the actual update(s). With P.A. most of these will only require 2 scripts: _refresh_ and _update_.
 
-Initially I used Git to help me maintain 2 versions: the one I was actively using and the one where I was working on new features. One thing led to another and right now the Git repository is actually meant to be the working copy. You can use Git to check for new updates ('git fetch' & 'git log') and optionally apply them ('git merge HEAD_FETCH').
+Initially I used Git to help me maintain 2 versions: one I was actively using myself and one which I was expanding with new features. One thing led to another and right now the Git repository is actually meant to be the (public) working copy. You can use Git to check for new updates ('git fetch' & 'git log') and optionally apply them ('git merge HEAD_FETCH' or simply 'git pull').
 
 **Getting started**
 
@@ -14,29 +14,29 @@ Just clone the main repository in a working directory of your chosing. For examp
 
 Start the _refresh_ script to begin using Portmaster Assist. This will update your ports collection, generate a meta file ('_refresh.meta_') and then generate '_portmaster.log_' which will list all your installed ports, which ones have an update available and which ones were moved. A more brief list of ports for which an update is available can be found in '_refresh.log_'.
 
-The script also checks /usr/ports/UPDATING to check if there are specific upgrade instructions for any of the updated ports. If these are found they'll be stored in '_refresh-updating.log_'. Keep in mind that when you start _refresh_ for the first time then it will list *all* available update instructions for any of the new ports. That's because the meta file wasn't created yet; this is used by the script to keep track of the date when it was last started.
+The script also checks /usr/ports/UPDATING (using pkg-updating(8)) to check if there are specific upgrade instructions for any of the updated ports. If these are found then they will be stored in '_refresh-updating.log_'. Keep in mind that if you start _refresh_ for the first it'll list *all* available update instructions for any of the new ports. That's because the meta file was just created; it is used by the script to keep track of last date it was ran.
 
 #### update
 
 When refresh is done and there are updated ports available then you can use _update_ to actually install these updates. *Warning*: you can't start _update_ as long as '_portmaster.log_' is still being generated. That's because this log file is used to check for possible moved ports.
 
-Be sure to check '_update.conf_' *before* starting _update_ because this file contains a list of the ports which should be ignored during the update. The default (commented out) list is 'screen' and 'nvidia-driver'. This option can be useful if you want to avoid having to build larger ports every time (editors/libreoffice comes to mind) or if an upgrade can interfere with the usage of a program (such as sysutils/screen).
+Be sure to check '_update.conf_' *before* starting _update_ for the first time because this file contains a list of the ports which could be ignored during the update. The default (commented out) list is 'screen' and 'nvidia-driver'. This option can be useful if you want to avoid having to build larger ports every time (editors/libreoffice comes to mind) or if an upgrade can interfere with the usage of a program (such as sysutils/screen).
 
-After its started _update_ will show you the output from Portmaster and it also stores this in '_update.log_'.
+After it's started _update_ will show you the output from Portmaster and it also stores this in '_update.log_'.
 
 ### When something goes wrong
 
-Sometimes a port fails to build. When that happens then Portmaster will generate a command which you can use to restart the building process, and it'll save this in the file _/tmp/portmasterfail.txt_. _refresh_ will notice the presence of this file and ask you if you want to use it.
+Sometimes a port fails to build. When that happens then Portmaster will generate a command which you can use to restart the building process, and it'll save this in the file _/tmp/portmasterfail.txt_. _refresh_ can detect the presence of this file and if it finds it it'll ask you you if you want to use it.
 
-If you do then it will store the output for this session in '_update\_failed.log_', this can help you compare error message when something also goes wrong during the re-run.
+If you do then it will store the output for that session in '_update\_failed.log_', this can help you compare error message when something goes wrong again during the re-run.
 
-So when an error occurs you only need to fix the error, start _update_ again and it'll continue where you left off, if you want it to.. If you answer 'no' (which is the default) then _refresh_ will aks you if you want to remove _/tmp/portmasterfail.txt_.
+So when an error occurs you only need to fix the error, start _update_ again and it'll continue where you left off if you want it to.. If you answer 'no' (which is the default) then _refresh_ will also ask you if you want to remove _/tmp/portmasterfail.txt_.
 
 #### An example
 
 Let's say a port failed to build because you can only properly build it when it's deinstalled, such as lang/rust. You'll notice the error messages in '_update.log_', so the proper way to proceed would be to de-install lang/rust.
 
-After that you can start _update_ again and it'll ask you if you want to use _/tmp/portmasterfail.txt_. Answer 'y' (the default is to ignore it) and the building process continues.
+After that you can start _update_ again and it'll ask you if you want to use _/tmp/portmasterfail.txt_. Answer 'y' and the building process continues.
 
 ### Clearing _refresh-updating.log_
 

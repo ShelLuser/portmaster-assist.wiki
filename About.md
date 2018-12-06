@@ -2,9 +2,9 @@
 
 Shortly after I moved from Solaris 10/x86 to FreeBSD I've become quite a fan of the Portmaster project (ports-mgmt/portmaster). To me it's the ideal solution which can really make port maintenance a whole lot easier.
 
-However, there are always some other tasks that need to be completed. Things like running portsnap to keep your ports collection up to date, checking up with /usr/ports/UPDATING to verify that nothing drastic changed (or: if an upgrade requires a special procedure) and of course handling of moved ports.
+However, there are always some other tasks that need to be completed. Things like running portsnap to keep your ports collection up to date, checking up with /usr/ports/UPDATING to verify that nothing drastic changed (or: if an upgrade requires a special procedure) and of course the handling of moved ports.
 
-So following the true Unix philosophy that's when I decided to write a script to help me make things easier on myself. The very first script was basically:
+So following the true Unix philosophy I decided to write a script to help me make things easier on myself. The very first script was basically:
 
 ```
 #!/bin/sh
@@ -12,9 +12,9 @@ portmaster -a -x tmux\
 	| tee $0.log
 ```
 
-... where I'd use vim to edit the script & the logfile (vim -o update update.log) when an upgrade failed so that I could copy the mentioned portmaster command to continue, minus the port which I manually fixed.
+... where I'd use vim to edit the script & the logfile (vim -o update update.log) when an upgrade failed so that I could copy the mentioned portmaster command to continue (minus the port which I'd usually build manually).
 
-Then I added a script to help me sort out the port updates and check /usr/ports/UPDATING automatically (pkg updating for the win) after which I shared my setup with a friend who was quite excited about it, and he told me to consider sharing, which I eventually did.
+Then I added a script to help me sort out the port updates and check /usr/ports/UPDATING automatically ('pkg updating' for the win). Then I shared my setup with a friend who was quite excited about it, and he told me to consider sharing, which I eventually did.
 
 _However..._
 
@@ -24,9 +24,9 @@ There is a little more to this project than just wanting to share ;)  The main d
 
 But when I discovered Git I became quite excited because to me Git isn't only a great tool for developers, it can also _seriously_ enhance systems administration tasks as well, check [my blog post](https://shelluser.wordpress.com/2018/05/12/using-git-for-unix-systems-administration/) if you'd like to read more on that.
 
-In the mean time I removed my local Subversion repository and replaced that with a very specific collection of Git repositories, one of which is even used throughout my entire server farm, including those which are work related.
+In the mean time I removed my local Subversion repository and replaced that with a very specific collection of Git repositories, one of which is even used throughout my entire server farm.
 
-But I also wanted some more hands-on experience with Git, and what better way than trying to maintain a real project on Github? I made plenty of mistakes (the project history is definitely a bit messy) but also learned -a lot- of good stuff.
+But I also wanted some more hands-on experience with Git, and what better way than trying to maintain a real project on Github? I made plenty of mistakes (the project history is definitely a bit messy) but also learned _a lot_ of good stuff.
 
 #### My Git setup
 
@@ -38,19 +38,19 @@ P =O==O==O==O Master (main branch)
     \   \
      \===O Stage (testing branch)
 
-So my project consists of 4 branches. Master is what I work with myself; the idea is to ensure that Master _always_ contains a stable ("workable") version. So when I'm working on new features I do so in the 'dev' branch (starting with a merge with the master branch). Usually those get merged right back with master but with some more drastic changes I use 'stage' to test stuff before "releasing".
+So my project consists of 4 branches. Master is what I work with myself; the idea is to ensure that Master _always_ contains a stable ("usable") version. So when I'm working on new features I do so in the 'dev' branch (starting with a merge with the master branch). Usually those get merged right back with master but with some more drastic changes I use 'stage' to test these changes before "releasing".
 
 This whole project gets pushed onto a local server where the backup also takes place.
 
 But to keep my working directory clean from files I don't need (license, readme, etc.) I also maintain a 'github' branch which does contain these files and which upstream is GitHub instead of my LAN server. So whenever I have a new version I 'squash merge' the branch with master, document my changes and then push that onto GitHub.
 
-Although this worked decently well I also learned that it had messy results. Squash merges pick up the entire branch every time you merge, so it's hard to keep track of changes. Therefor I started using another workflow in which I keep the master branch as clean as possible, and fully merge that with the github branch. In order to keep master clean I started using "feature branches" on 'dev' which, if the feature gets implemented, will be "squash merged" into 'dev' and then deleted. The dev branch is then either merged with 'master' for a release or 'stage' perofrm more tests after which 'stage' will be used to merge with 'master'.
+Although this worked decently well I also learned that it had messy results. Squash merges pick up the entire branch every time you merge, so it's hard to keep track of changes. Therefor I started using another workflow in which I keep the master branch as clean as possible, and fully merge that with the github branch. In order to keep master clean I started using "feature branches" on 'dev' which, if the feature gets implemented, will be "squash merged" into 'dev' and then deleted. The dev branch is then either merged with 'master' for a release or 'stage' to perform more tests after which 'stage' will eventually be used to merge with 'master'. Which in its turn will eventually be merged with 'github' again.
 
 ### Summary of Git mistakes
 
 *Squash merged the wrong branch*
 
-I kept using 'squash merge' to merge 'github' with 'master' but I should have done that on my development branch. So instead of trying to keep 'github' clean I should have actually focussed on keeping 'master' clean and storing the clutter under dev.
+I kept using 'squash merge' to merge 'github' with 'master' but I should have done that on my development branch. So instead of trying to keep 'github' clean I should have actually focussed on keeping 'master' clean(er) and storing the clutter under dev.
 
 *Abused a tag to keep track of merges*
 
@@ -58,11 +58,11 @@ To make sure I knew which features already went into 'github' I started to rely 
 
 *Not restricting development to the dev branch*
 
-Major development (new features) went onto 'dev' whereas regular changes and smaller ideas were maintained on 'master'. Not a mistake perse but it didn't help to keep 'github' free of clutter and only made the "squash merges" a lot more messy.
+Major development (new features) went onto 'dev' whereas regular changes and smaller ideas were maintained on 'master'. Not a mistake perse but it didn't help to keep 'github' free of clutter and only made the "squash merges" a lot messier.
 
 *"Merging" the wiki submodule into the 'github' branch*
 
-To make wiki maintenance easier on myself I added it as a submodule to my main project. The idea was to make things easier on me, but I ended up pushing the whole thing onto GitHub as well. "oops". Very sloppy indeed; if you want to clone the wiki then you can already do so. And because the wiki isn't really useful on the commandline this served no purpose at all.
+To make wiki maintenance easier on myself I added it as a submodule to my main project. The idea was to make things easier on me, but I accidentally ended up pushing the whole thing back onto GitHub as well. "oops". Very sloppy indeed; if you want to clone the wiki then you can already do so. And because the wiki isn't really useful on the commandline its inclusion served no purpose at all.
 
 ### _And finally..._
 
