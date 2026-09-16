@@ -6,7 +6,7 @@ Normally this process would require a manual update of the ports collection (`/u
 
 ~~Normally these tasks would involve ~~portsnap~~ portmaster (or pkg?) and finally portmaster again to perform the actual update(s). With P.A. most of these will only require 2 scripts: _refresh_ and _update_.~~
 
-With *Portmaster Assist* on the other hand you now only need 2 scripts:
+With *Portmaster Assist* on the other hand you now only need 2 steps:
 - *refresh* => Updates the ports collection and checks all currently installed packages for any updates.
 - *update* => Starts the updating process; all updates get build using Portmaster.
 
