@@ -12,7 +12,7 @@ This project consists of a set of shell scripts which can make it easier to main
 
 I'm relying on Copilot to help me with generic tasks, such as converting a README file which I set up using Markdown into a plaintext file so that it's better readable on consoles (like a FreeBSD commandline?). Or to help me better understand specific issues, such as error codes from the ShellCheck VS Code extension.
 
-What I'm ***not*** doing is to make it do my work for me. So in order to provide full disclosure I've included all the prompts which I'm actively using to instruct GitHub Copilot, the first one being `write-disclaimer.md` in which I asked it to generate [[DISCLAIMER|my official AI usage disclaimer]].
+What I'm ***not*** doing is to make it do my work for me. So in order to provide full disclosure I've included all the prompts which I'm actively using to instruct GitHub Copilot, the first one being `write-disclaimer.md` in which I asked it to generate [[my official AI usage disclaimer|DISCLAIMER]].
 
 ### Wiki revision
 
