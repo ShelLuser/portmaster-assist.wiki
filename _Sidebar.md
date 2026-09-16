@@ -2,9 +2,9 @@
 - [[Overview|Home]]
   - [[Usage]]
   - [[History]]
-- Scripts
+- **Scripts**
   - [[refresh]]
   - [[update]]
   - [[pmmove]] (**broken!**)
-- About AI usage
-  - [[DISLAIMER]]
+- **About AI usage**
+  - [[DISCLAIMER]]
