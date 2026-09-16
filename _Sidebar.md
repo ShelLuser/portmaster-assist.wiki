@@ -1,10 +1,10 @@
-### Wiki index
-- [[Home|Overview]]
+## Wiki index
+- [[Overview|Home]]
   - [[Usage]]
   - [[History]]
-- #### Scripts
+- Scripts
   - [[refresh]]
   - [[update]]
   - [[pmmove]] (**broken!**)
-- #### About AI usage
+- About AI usage
   - [[DISLAIMER]]
