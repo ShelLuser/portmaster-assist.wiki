@@ -2,9 +2,13 @@
 - [[Overview|Home]]
   - [[Usage]]
   - [[History]]
-- **Scripts**
+- **The scripts**
   - [[refresh]]
   - [[update]]
   - [[pmmove]] (**broken!**)
+- **Policies**
+  - [[Code of conduct|CODE_OF_CONDUCT]]
+  - [[How to contribute|CONTRIBUTING]]
+  - [[Reporting bugs|SECURITY]]
 - **About AI usage**
   - [[DISCLAIMER]]
